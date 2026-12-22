@@ -61,14 +61,13 @@ const V=[
 ]
 ];
 const app=document.getElementById('app');let S=null,msg='',armed=false;
-const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function flower(n){const g=Math.min(n/16,1),y=100-55*g;let s=`<svg width="90" height="120" viewBox="0 0 90 120" aria-label="Цветок растёт с каждым ответом"><path d="M45 100V${y}" stroke="var(--leaf)" stroke-width="4" fill="none"/>`;
 for(let i=0;i<Math.floor(n/3);i++){const l=i%2?1:-1;s+=`<ellipse cx="${45+l*9}" cy="${94-i*9}" rx="10" ry="4.5" fill="var(--leaf)" transform="rotate(${-25*l} ${45+l*9} ${94-i*9})"/>`}
 if(n>=16){for(let i=0;i<6;i++)s+=`<circle cx="${45+12*Math.cos(i*1.047)}" cy="${y+12*Math.sin(i*1.047)}" r="9" fill="var(--pet)"/>`}
 s+=`<circle cx="45" cy="${y}" r="${n>=16?8:5}" fill="${n>=16?'#f5c451':'var(--leaf)'}"/><path d="M25 100h40l-6 18H31z" fill="var(--acc)"/></svg>`;return s}
 function start(v){const name=document.getElementById('name').value.trim();if(!name){msg='Сначала напиши имя и фамилию.';document.getElementById('msg').textContent=msg;return}
-S={v,name,order:[...mix([...Array(15).keys()]),15],opts:V[v].map(q=>mix([...q.o.keys()])),ans:{},i:0,end:Date.now()+9e5,left:0};msg='';
+S={v,name,order:[...Array(16).keys()],opts:V[v].map(q=>[...q.o.keys()]),ans:{},i:0,end:Date.now()+9e5,left:0};msg='';
 try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}draw()}
 const count=()=>Object.values(S.ans).filter(a=>a!=='').length;
 function finish(why){if(!S||S.done)return;S.done=why;S.spent=Math.min(900,Math.round((Date.now()-S.end+9e5)/1000));draw();scrollTo(0,0)}
